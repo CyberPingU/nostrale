@@ -1,0 +1,12 @@
+services:
+  nostrale:
+    build: .
+    container_name: nostrale
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Bound to localhost only: expose via Nginx + Cloudflare Tunnel
+      - "127.0.0.1:3334:3334"
+    volumes:
+      - ./data:/data

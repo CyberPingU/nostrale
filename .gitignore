@@ -1,0 +1,16 @@
+# Secrets & local config
+.env
+*.local.toml
+
+# Data & databases
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.lmdb
+
+# Build artifacts
+nostrale
+bin/
+dist/
