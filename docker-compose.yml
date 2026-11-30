@@ -6,7 +6,15 @@ services:
     env_file:
       - .env
     ports:
-      # Bound to localhost only: expose via Nginx + Cloudflare Tunnel
+      # Bound to localhost only for local healthchecks
       - "127.0.0.1:3334:3334"
     volumes:
       - ./data:/data
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: nostrale-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - nostrale

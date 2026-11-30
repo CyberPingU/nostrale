@@ -17,12 +17,18 @@ Funzionalità attuali:
    ```bash
    cp .env.example .env
    ```
-2. Modifica `.env` inserendo le tue `npub` autorizzate in `WHITELIST_PUBKEYS` e l'URL pubblico in `RELAY_URL` (es. `wss://nostr.tuodominio.tld`).
-3. Avvia il container:
+2. Modifica `.env` inserendo:
+   - le tue `npub` autorizzate in `WHITELIST_PUBKEYS`
+   - l'URL pubblico in `RELAY_URL` (es. `wss://nostr.tuodominio.tld`)
+   - il token del tunnel in `CLOUDFLARE_TUNNEL_TOKEN`
+3. Nella dashboard di **Cloudflare Zero Trust** (Networks → Tunnels → Public Hostname), configura il tuo dominio puntando al servizio:
+   - **Type:** `HTTP`
+   - **URL:** `nostrale:3334`
+4. Avvia i container:
    ```bash
    docker compose up -d --build
    ```
-4. Verifica lo stato:
+5. Verifica lo stato locale:
    ```bash
    curl -s http://127.0.0.1:3334/healthz
    ```
